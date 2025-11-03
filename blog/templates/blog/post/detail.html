@@ -1,0 +1,11 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{{ post.name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ post.name }}</h1>
+    <p class="date">
+        Published at {{ post.publish_at }}
+    </p>
+    {{ post.body|linebreaks }}
+{% endblock %}
