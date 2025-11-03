@@ -13,6 +13,6 @@
         <p class="date">
             Published at {{ post.publish_at }} 
         </p>
-        {{ post.body|truncatewords:30|linebreaks }}
+        {{ post.body|truncatechars:30|linebreaks }}
     {% endfor %}
 {% endblock content %}
