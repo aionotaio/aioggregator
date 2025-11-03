@@ -1,23 +1,11 @@
 from django.db import models
 from django.utils import timezone
 from django.urls import reverse
-
-
-class Category(models.Model):
-    name = models.CharField(max_length=100, db_index=True)
-    slug = models.SlugField(max_length=100, unique=True)
-
-    class Meta:
-        ordering = ['name']
-        verbose_name = 'Категория'
-        verbose_name_plural = 'Категории'
-
-    def __str__(self) -> str:
-        return self.name
+from taggit.managers import TaggableManager
 
 
 class Post(models.Model):
-    category = models.ForeignKey(Category, related_name='posts', on_delete=models.CASCADE)
+    tags = TaggableManager()
 
     name = models.CharField(max_length=100, db_index=True)
     slug = models.SlugField(max_length=100, unique=True)
