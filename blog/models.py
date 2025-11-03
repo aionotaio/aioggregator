@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils import timezone
+from django.urls import reverse
 
 
 class Category(models.Model):
@@ -30,6 +31,9 @@ class Post(models.Model):
         ordering = ['-publish_at']
         verbose_name = 'Пост'
         verbose_name_plural = 'Посты'
+
+    def get_absolute_url(self):
+        return reverse('blog:post_detail', args=[self.slug])
 
     def __str__(self) -> str:
         return self.name
