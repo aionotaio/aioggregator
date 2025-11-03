@@ -9,8 +9,19 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
+from pydantic_settings import BaseSettings
 
 from pathlib import Path
+
+
+class Settings(BaseSettings):
+    db_name: str
+    pg_username: str
+    pg_password: str
+    class Config:
+        env_file = ".env"
+        
+env_settings = Settings()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -76,8 +87,10 @@ WSGI_APPLICATION = 'aioggregator.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': env_settings.db_name,
+        'USER': env_settings.pg_username,
+        'PASSWORD': env_settings.pg_password,
     }
 }
 
