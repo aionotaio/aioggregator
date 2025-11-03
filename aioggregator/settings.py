@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     pg_password: str
     class Config:
         env_file = ".env"
-        
+
 env_settings = Settings()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -49,7 +49,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'blog',
-    'taggit'
+    'taggit',
+    'django.contrib.postgres'
 ]
 
 MIDDLEWARE = [
