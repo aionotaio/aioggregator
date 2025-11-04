@@ -20,7 +20,8 @@ class Settings(BaseSettings):
     pg_password: str
     redis_port: int
     redis_host: str
-    redis_name: str | int
+    tg_bot_token: str
+    tg_chat_id: str
     class Config:
         env_file = ".env"
 
@@ -142,4 +143,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 REDIS_PORT = env_settings.redis_port
 REDIS_HOST = env_settings.redis_host
-REDIS_NAME = env_settings.redis_name
+
+TG_BOT_TOKEN = env_settings.tg_bot_token
+TG_CHAT_ID = env_settings.tg_chat_id

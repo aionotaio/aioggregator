@@ -7,11 +7,10 @@ from django.conf import settings
 
 from .models import Post
 from .forms import SearchForm
+from .tasks import send_telegram_message
 
 
-r = redis.Redis(host=settings.REDIS_HOST,
-port=settings.REDIS_PORT,
-db=settings.REDIS_NAME)
+r = redis.Redis(host=settings.REDIS_HOST, port=settings.REDIS_PORT, db=0)
 
 
 def post_list(request, tag_slug=None):
@@ -40,9 +39,20 @@ def post_list(request, tag_slug=None):
     )
 
 def post_detail(request, slug):
+    def is_power_of_10(n: int) -> bool:
+        if n <= 0:
+            return False
+        while n % 10 == 0:
+            n //= 10
+        return n == 1
+
     post = get_object_or_404(Post, slug=slug)
     total_views = r.incr(f'post:{post.id}:views')
     r.zincrby('post_ranking', 1, post.id)
+
+    if is_power_of_10(total_views):
+        text = f"Пост {post.name} набрал {total_views} просмотров!"
+        send_telegram_message.delay(text)
 
     return render(request,
         'blog/post/detail.html',
