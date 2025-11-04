@@ -1,10 +1,17 @@
+import redis
 from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.contrib.postgres.search import SearchVector, SearchQuery, SearchRank, TrigramSimilarity
 from taggit.models import Tag
+from django.conf import settings
 
 from .models import Post
 from .forms import SearchForm
+
+
+r = redis.Redis(host=settings.REDIS_HOST,
+port=settings.REDIS_PORT,
+db=settings.REDIS_NAME)
 
 
 def post_list(request, tag_slug=None):
@@ -34,11 +41,13 @@ def post_list(request, tag_slug=None):
 
 def post_detail(request, slug):
     post = get_object_or_404(Post, slug=slug)
+    total_views = r.incr(f'post:{post.slug}:views')
 
     return render(request,
         'blog/post/detail.html',
-        {
-            'post': post
+        { 
+            'post': post,
+            'total_views': total_views
         }
     )
 

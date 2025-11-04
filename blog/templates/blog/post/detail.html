@@ -7,5 +7,8 @@
     <p class="date">
         Published at {{ post.publish_at }}
     </p>
+    <span class="count">
+        {{ total_views }} view{{ total_views|pluralize }}
+    </span>
     {{ post.body|linebreaks }}
 {% endblock %}

@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     db_name: str
     pg_username: str
     pg_password: str
+    redis_port: int
+    redis_host: str
+    redis_name: str | int
     class Config:
         env_file = ".env"
 
@@ -136,3 +139,7 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+REDIS_PORT = env_settings.redis_port
+REDIS_HOST = env_settings.redis_host
+REDIS_NAME = env_settings.redis_name
