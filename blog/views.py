@@ -41,7 +41,8 @@ def post_list(request, tag_slug=None):
 
 def post_detail(request, slug):
     post = get_object_or_404(Post, slug=slug)
-    total_views = r.incr(f'post:{post.slug}:views')
+    total_views = r.incr(f'post:{post.id}:views')
+    r.zincrby('post_ranking', 1, post.id)
 
     return render(request,
         'blog/post/detail.html',
