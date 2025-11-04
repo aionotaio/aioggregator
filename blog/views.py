@@ -47,12 +47,12 @@ def post_detail(request, slug):
         return n == 1
 
     post = get_object_or_404(Post, slug=slug)
-    total_views = r.incr(f'post:{post.id}:views')
-    r.zincrby('post_ranking', 1, post.id)
+    total_views = r.incr(f'post:{post.id}:views')  # pyright: ignore[reportAttributeAccessIssue]
+    r.zincrby('post_ranking', 1, post.id) # pyright: ignore[reportAttributeAccessIssue]
 
-    if is_power_of_10(total_views):
+    if is_power_of_10(total_views): # pyright: ignore[reportArgumentType]
         text = f"Пост {post.name} набрал {total_views} просмотров!"
-        send_telegram_message.delay(text)
+        send_telegram_message.delay(text) # pyright: ignore[reportCallIssue]
 
     return render(request,
         'blog/post/detail.html',

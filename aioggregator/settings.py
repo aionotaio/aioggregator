@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
 
-env_settings = Settings()
+env_settings = Settings()  # pyright: ignore[reportCallIssue]
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
