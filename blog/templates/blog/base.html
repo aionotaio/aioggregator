@@ -1,3 +1,4 @@
+{% load i18n %}
 {% load blog_tags %}
 {% load static %}
 <!DOCTYPE html>
@@ -5,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{% endblock title %}</title>
+    <title>{% block title %}{% trans "Blog" %}{% endblock title %}</title>
     <link href="{% static "css/blog.css" %}" rel="stylesheet">
 </head>
 <body>
@@ -13,12 +14,19 @@
         {% block content %}{% endblock content %}
     </div>
     <div id="sidebar">
-        <h2>Blog</h2>
-        <p>This is my blog</p>
-        <p>I've written {% total_posts %} posts so far</p>
-        <h3>Latest posts</h3>
+        <h2>{% trans "Blog" %}</h2>
+        <p>{% trans "This is my blog" %}</p>
+        <p>
+            {% total_posts as post_count %}
+            {% blocktrans count total_posts=post_count %}
+                I've written {{ total_posts }} post so far!
+            {% plural %}
+                I've written {{ total_posts }} posts so far!
+            {% endblocktrans %}
+        </p>
+        <h3>{% trans "Latest posts" %}</h3>
         {% show_latest_posts 3 %}
-        <h3>Most viewed posts</h3>
+        <h3>{% trans "Most viewed posts" %}</h3>
         {% show_most_viewed_posts 3 %}
     </div>
 </body>

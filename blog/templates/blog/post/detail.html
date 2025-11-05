@@ -1,14 +1,21 @@
 {% extends "blog/base.html" %}
+{% load i18n %}
 
 {% block title %}{{ post.name }}{% endblock %}
 
 {% block content %}
     <h1>{{ post.name }}</h1>
     <p class="date">
-        Published at {{ post.publish_at }}
+        {% blocktrans with publish_at=post.publish_at %}
+			Published at "{{ publish_at }}"
+		{% endblocktrans %}
     </p>
     <span class="count">
-        {{ total_views }} view{{ total_views|pluralize }}
+		{% blocktrans count total_views=total_views %}
+			{{ total_views }} view
+		{% plural %}
+			{{ total_views }} views
+		{% endblocktrans %}
     </span>
     {{ post.body|linebreaks }}
 {% endblock %}
