@@ -3,6 +3,7 @@ import datetime
 
 from django.contrib import admin
 from django.http import HttpResponse
+from parler.admin import TranslatableAdmin
 
 from .models import Post
 
@@ -33,13 +34,14 @@ export_to_csv.short_description = 'Export to CSV' # pyright: ignore[reportFuncti
 
 
 @admin.register(Post)
-class PostAdmin(admin.ModelAdmin):
+class PostAdmin(TranslatableAdmin):
     list_display = ['name', 'slug', 'publish_at']
     list_filter = ['created_at', 'publish_at']
     search_fields = ['name', 'body']
     date_hierarchy = 'publish_at'
     ordering = ['publish_at']
-    prepopulated_fields = {
-        'slug': ('name',)
-    }
+
     actions = [export_to_csv]
+
+    def get_prepopulated_fields(self, request, obj=None):
+        return {'slug': ('name',)}

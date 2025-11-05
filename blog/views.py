@@ -45,13 +45,15 @@ def post_detail(request, slug):
         while n % 10 == 0:
             n //= 10
         return n == 1
+    
+    language = request.LANGUAGE_CODE
 
-    post = get_object_or_404(Post, slug=slug)
+    post = get_object_or_404(Post, translations__language_code=language, translations__slug=slug)
     total_views = r.incr(f'post:{post.id}:views')  # pyright: ignore[reportAttributeAccessIssue]
     r.zincrby('post_ranking', 1, post.id) # pyright: ignore[reportAttributeAccessIssue]
 
     if is_power_of_10(total_views): # pyright: ignore[reportArgumentType]
-        text = f"Пост {post.name} набрал {total_views} просмотров!"
+        text = f"Пост {post.name} набрал {total_views} просмотров!" # pyright: ignore[reportAttributeAccessIssue]
         send_telegram_message.delay(text) # pyright: ignore[reportCallIssue]
 
     return render(request,
@@ -66,15 +68,15 @@ def post_search(request):
 	form = SearchForm()
 	query = None
 	results = []
-	
+     
 	if 'query' in request.GET:
 		form = SearchForm(request.GET)
 		if form.is_valid():
 			query = form.cleaned_data['query']
-			search_vector = SearchVector('name', weight='A') + SearchVector('body', weight='B')
+			search_vector = SearchVector('translations__name', weight='A') + SearchVector('translations__body', weight='B')
 			search_query = SearchQuery(query)
 			
-			results = Post.objects.annotate(search=search_vector, rank=SearchRank(search_vector, search_query)).filter(rank__gte=0.3).order_by('-rank')
+			results = Post.objects.annotate(search=search_vector, rank=SearchRank(search_vector, search_query)).filter(rank__gte=0.3).distinct().order_by('-rank')
 	
 	return render(request,
 		'blog/post/search.html',

@@ -45,7 +45,8 @@ INSTALLED_APPS = [
     'blog',
     'taggit',
     'django.contrib.postgres',
-    'rosetta'
+    'rosetta',
+    'parler'
 ]
 
 MIDDLEWARE = [
@@ -118,6 +119,17 @@ LANGUAGES = [
 	('en', _('English')),
 	('ru', _('Russian')),
 ]
+
+PARLER_LANGUAGES = {
+	None: (
+		{'code': 'en'},
+		{'code': 'ru'},
+	),
+	'default': {
+		'fallback': 'en',
+		'hide_untranslated': False,
+	}
+}
 
 LANGUAGE_CODE = 'en'
 
