@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-05 20:44+0800\n"
-"PO-Revision-Date: 2025-11-05 12:52+0000\n"
+"POT-Creation-Date: 2025-11-05 20:58+0800\n"
+"PO-Revision-Date: 2025-11-05 12:59+0000\n"
 "Last-Translator:   <ethereumvibes@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
@@ -47,16 +47,21 @@ msgstr "создано"
 msgid "updated at"
 msgstr "обновлено"
 
-#: blog/templates/blog/base.html:9 blog/templates/blog/base.html:17
-#: blog/templates/blog/post/list.html:4 blog/templates/blog/post/list.html:7
+#: blog/templates/blog/base.html:9 blog/templates/blog/base.html:14
+#: blog/templates/blog/base.html:36 blog/templates/blog/post/list.html:4
+#: blog/templates/blog/post/list.html:7
 msgid "Blog"
 msgstr "Блог"
 
-#: blog/templates/blog/base.html:18
+#: blog/templates/blog/base.html:19
+msgid "Language"
+msgstr "Язык"
+
+#: blog/templates/blog/base.html:37
 msgid "This is my blog"
 msgstr "Это мой блог"
 
-#: blog/templates/blog/base.html:21
+#: blog/templates/blog/base.html:40
 #, python-format
 msgid ""
 "\n"
@@ -76,11 +81,11 @@ msgstr[2] ""
 "\n"
 "Было создано %(total_posts)s постов"
 
-#: blog/templates/blog/base.html:27
+#: blog/templates/blog/base.html:46
 msgid "Latest posts"
 msgstr "Последние посты"
 
-#: blog/templates/blog/base.html:29
+#: blog/templates/blog/base.html:48
 msgid "Most viewed posts"
 msgstr "Наиболее просматриваемые посты"
 
