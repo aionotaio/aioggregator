@@ -42,14 +42,16 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.postgres',
     'blog',
     'taggit',
-    'django.contrib.postgres',
     'rosetta',
-    'parler'
+    'parler',
+    'debug_toolbar'
 ]
 
 MIDDLEWARE = [
+    'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
@@ -79,6 +81,13 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'aioggregator.wsgi.application'
 
+CACHES = {
+	'default': {
+		'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+		'LOCATION': f'redis://{env_settings.redis_host}:{env_settings.redis_port}',
+        'TIMEOUT': 300
+	}
+}
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
@@ -158,3 +167,14 @@ REDIS_HOST = env_settings.redis_host
 
 TG_BOT_TOKEN = env_settings.tg_bot_token
 TG_CHAT_ID = env_settings.tg_chat_id
+
+INTERNAL_IPS = [
+	'127.0.0.1',
+    'localhost'
+]
+
+if DEBUG:
+	import mimetypes
+	
+	mimetypes.add_type('application/javascript', '.js', True)
+	mimetypes.add_type('text/css', '.css', True)

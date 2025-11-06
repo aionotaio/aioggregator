@@ -7,5 +7,6 @@ urlpatterns = i18n_patterns(
     path('admin/', admin.site.urls),
     path('rosetta/', include('rosetta.urls')),
     path('blog/', include('blog.urls', namespace='blog')),
+    path('__debug__/', include('debug_toolbar.urls')),
 )
 
