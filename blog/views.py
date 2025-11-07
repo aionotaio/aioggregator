@@ -15,15 +15,17 @@ r = redis.Redis(host=settings.REDIS_HOST, port=settings.REDIS_PORT, db=0)
 
 
 def post_list(request, tag_slug=None):
-    posts = cache.get('all_posts')
+    language = request.LANGUAGE_CODE
+    
+    posts = cache.get(f'all_{language}_posts')
     if not posts:
         posts = Post.objects.all() 
-        cache.set('all_posts', posts)
+        cache.set(f'all_{language}_posts', posts)
 	
     tag = None
     if tag_slug:
         tag = get_object_or_404(Tag, slug=tag_slug)
-        key = f'tag_{tag.id}_posts' # pyright: ignore[reportAttributeAccessIssue]
+        key = f'tag_{tag.id}_{language}_posts' # pyright: ignore[reportAttributeAccessIssue]
         tagged_posts = cache.get(key)
         if not tagged_posts:
             tagged_posts = posts.filter(tags__in=[tag])
