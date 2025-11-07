@@ -26,8 +26,6 @@ def post_list(request, tag_slug=None):
         key = f'tag_{tag.id}_posts' # pyright: ignore[reportAttributeAccessIssue]
         tagged_posts = cache.get(key)
         if not tagged_posts:
-            if not posts._db:
-                posts = Post.objects.all() 
             tagged_posts = posts.filter(tags__in=[tag])
             cache.set(key, tagged_posts)
         posts = tagged_posts
