@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-05 20:58+0800\n"
+"POT-Creation-Date: 2025-11-07 03:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,27 +22,15 @@ msgstr ""
 msgid "Query"
 msgstr ""
 
-#: blog/models.py:11
-msgid "name"
-msgstr ""
-
-#: blog/models.py:12
-msgid "slug"
-msgstr ""
-
-#: blog/models.py:13
-msgid "body"
-msgstr ""
-
-#: blog/models.py:15
+#: blog/models.py:18
 msgid "publish at"
 msgstr ""
 
-#: blog/models.py:16
+#: blog/models.py:19
 msgid "created at"
 msgstr ""
 
-#: blog/models.py:17
+#: blog/models.py:20
 msgid "updated at"
 msgstr ""
 
@@ -60,7 +48,12 @@ msgstr ""
 msgid "This is my blog"
 msgstr ""
 
-#: blog/templates/blog/base.html:40
+#: blog/templates/blog/base.html:38 blog/templates/blog/post/search.html:6
+#: blog/templates/blog/post/search.html:37
+msgid "Search"
+msgstr ""
+
+#: blog/templates/blog/base.html:41
 #, python-format
 msgid ""
 "\n"
@@ -73,11 +66,11 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: blog/templates/blog/base.html:46
+#: blog/templates/blog/base.html:47
 msgid "Latest posts"
 msgstr ""
 
-#: blog/templates/blog/base.html:48
+#: blog/templates/blog/base.html:49
 msgid "Most viewed posts"
 msgstr ""
 
@@ -120,11 +113,6 @@ msgid ""
 "\n"
 "\t\t\t\tPublished at \"%(publish_at)s\"\n"
 "\t\t\t"
-msgstr ""
-
-#: blog/templates/blog/post/search.html:6
-#: blog/templates/blog/post/search.html:37
-msgid "Search"
 msgstr ""
 
 #: blog/templates/blog/post/search.html:11

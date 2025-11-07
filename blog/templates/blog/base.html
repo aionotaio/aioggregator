@@ -35,6 +35,7 @@
     <div id="sidebar">
         <h2>{% trans "Blog" %}</h2>
         <p>{% trans "This is my blog" %}</p>
+        <a href="{{ language.code }}/blog/search" class="search">{% trans "Search" %}</a>
         <p>
             {% total_posts as post_count %}
             {% blocktrans count total_posts=post_count %}
