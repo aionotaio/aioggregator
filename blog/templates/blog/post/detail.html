@@ -44,7 +44,9 @@
 
         <div class="prose prose-invert max-w-none">
             <div class="text-gray-300 leading-relaxed text-lg">
-                {{ post.body|linebreaks }}
+                <div class="break-all">
+                    {{ post.body|linebreaks }}
+                </div>
             </div>
         </div>
 
