@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-07 03:47+0000\n"
+"POT-Creation-Date: 2025-11-07 12:27+0000\n"
 "PO-Revision-Date: 2025-11-05 12:47+0000\n"
 "Last-Translator:   <ethereumvibes@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,10 +20,10 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Translated-Using: django-rosetta 0.10.2\n"
 
-#: aioggregator/settings.py:128
+#: aioggregator/settings.py:129
 msgid "English"
 msgstr "Английский"
 
-#: aioggregator/settings.py:129
+#: aioggregator/settings.py:130
 msgid "Russian"
 msgstr "Русский"

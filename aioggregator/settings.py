@@ -47,7 +47,8 @@ INSTALLED_APPS = [
     'taggit',
     'rosetta',
     'parler',
-    'debug_toolbar'
+    'debug_toolbar',
+    'main'
 ]
 
 MIDDLEWARE = [

@@ -1,0 +1,80 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-08 01:06+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: main/templates/main/base.html:8
+msgid "Aioggregator"
+msgstr ""
+
+#: main/templates/main/base.html:13
+msgid "Main"
+msgstr ""
+
+#: main/templates/main/base.html:14
+msgid "Blog"
+msgstr ""
+
+#: main/templates/main/base.html:19
+msgid "Language"
+msgstr ""
+
+#: main/templates/main/base.html:36
+msgid ""
+"\n"
+"                    I’m a Python backend developer who builds reliable and "
+"scalable systems.\n"
+"                "
+msgstr ""
+
+#: main/templates/main/base.html:41
+msgid ""
+"\n"
+"                    I work with Django, FastAPI, PostgreSQL, Docker, Redis, "
+"RabbitMQ and more. You can see my full tech stack on GitHub.\n"
+"                "
+msgstr ""
+
+#: main/templates/main/base.html:46
+msgid ""
+"\n"
+"                    Over the past few years, I’ve been building scalable "
+"APIs, Telegram bots, and various scripts for unique use cases, as well as "
+"developing end-to-end tests and automation with Playwright and Selenium.\n"
+"                "
+msgstr ""
+
+#: main/templates/main/base.html:51
+msgid ""
+"\n"
+"                    I value clean code, solid architecture, and solutions "
+"that simply work. \n"
+"                "
+msgstr ""
+
+#: main/templates/main/base.html:58
+msgid "GitHub"
+msgstr ""
+
+#: main/templates/main/base.html:59
+msgid "Telegram"
+msgstr ""
+
+#: main/templates/main/base.html:60
+msgid "Telegram Channel"
+msgstr ""
