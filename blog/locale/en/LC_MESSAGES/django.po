@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-08 02:32+0000\n"
+"POT-Creation-Date: 2025-11-08 04:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -34,13 +34,13 @@ msgstr ""
 msgid "updated at"
 msgstr ""
 
-#: blog/templates/blog/base.html:9 blog/templates/blog/base.html:23
+#: blog/templates/blog/base.html:9 blog/templates/blog/base.html:24
 #: blog/templates/blog/base.html:62 blog/templates/blog/post/list.html:4
 #: blog/templates/blog/post/list.html:8
 msgid "Blog"
 msgstr ""
 
-#: blog/templates/blog/base.html:26
+#: blog/templates/blog/base.html:27
 msgid "Main"
 msgstr ""
 
@@ -48,16 +48,12 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: blog/templates/blog/base.html:64
-msgid "This is my blog"
-msgstr ""
-
-#: blog/templates/blog/base.html:68 blog/templates/blog/post/search.html:5
-#: blog/templates/blog/post/search.html:83
+#: blog/templates/blog/base.html:67 blog/templates/blog/post/search.html:5
+#: blog/templates/blog/post/search.html:80
 msgid "Search"
 msgstr ""
 
-#: blog/templates/blog/base.html:73
+#: blog/templates/blog/base.html:72
 #, python-format
 msgid ""
 "\n"
@@ -72,19 +68,19 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: blog/templates/blog/base.html:82
+#: blog/templates/blog/base.html:81
 msgid "Latest posts"
 msgstr ""
 
-#: blog/templates/blog/base.html:89
+#: blog/templates/blog/base.html:88
 msgid "Most viewed posts"
 msgstr ""
 
-#: blog/templates/blog/base.html:96
+#: blog/templates/blog/base.html:95
 msgid "Connect"
 msgstr ""
 
-#: blog/templates/blog/base.html:108
+#: blog/templates/blog/base.html:107
 msgid "Telegram Channel"
 msgstr ""
 
@@ -151,12 +147,16 @@ msgstr ""
 msgid "Search again"
 msgstr ""
 
-#: blog/templates/blog/post/search.html:65
+#: blog/templates/blog/post/search.html:67
 msgid "Search for posts"
 msgstr ""
 
-#: blog/templates/blog/post/search.html:66
+#: blog/templates/blog/post/search.html:68
 msgid "Find interesting content across the blog"
+msgstr ""
+
+#: blog/templates/blog/post/search.html:75
+msgid "Input text"
 msgstr ""
 
 #: blog/templates/pagination.html:8
@@ -167,8 +167,7 @@ msgstr ""
 #, python-format
 msgid ""
 "\n"
-"            Page <span class=\"text-white font-semibold\">%(page_number)s</"
-"span> of %(total_pages)s\n"
+"            Page %(page_number)s of %(total_pages)s\n"
 "        "
 msgstr ""
 

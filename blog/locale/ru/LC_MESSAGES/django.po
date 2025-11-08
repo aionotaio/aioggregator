@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-08 02:32+0000\n"
-"PO-Revision-Date: 2025-11-08 03:01+0000\n"
+"POT-Creation-Date: 2025-11-08 04:32+0000\n"
+"PO-Revision-Date: 2025-11-08 04:32+0000\n"
 "Last-Translator:   <root@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
@@ -35,13 +35,13 @@ msgstr "создано"
 msgid "updated at"
 msgstr "обновлено"
 
-#: blog/templates/blog/base.html:9 blog/templates/blog/base.html:23
+#: blog/templates/blog/base.html:9 blog/templates/blog/base.html:24
 #: blog/templates/blog/base.html:62 blog/templates/blog/post/list.html:4
 #: blog/templates/blog/post/list.html:8
 msgid "Blog"
 msgstr "Блог"
 
-#: blog/templates/blog/base.html:26
+#: blog/templates/blog/base.html:27
 msgid "Main"
 msgstr "Главная страница"
 
@@ -49,16 +49,12 @@ msgstr "Главная страница"
 msgid "Language"
 msgstr "Язык"
 
-#: blog/templates/blog/base.html:64
-msgid "This is my blog"
-msgstr "Это мой блог"
-
-#: blog/templates/blog/base.html:68 blog/templates/blog/post/search.html:5
-#: blog/templates/blog/post/search.html:83
+#: blog/templates/blog/base.html:67 blog/templates/blog/post/search.html:5
+#: blog/templates/blog/post/search.html:80
 msgid "Search"
 msgstr "Поиск"
 
-#: blog/templates/blog/base.html:73
+#: blog/templates/blog/base.html:72
 #, python-format
 msgid ""
 "\n"
@@ -78,19 +74,19 @@ msgstr[2] ""
 "\n"
 "Было создано <span class=\"text-white font-semibold\">%(total_posts)s</span> постов"
 
-#: blog/templates/blog/base.html:82
+#: blog/templates/blog/base.html:81
 msgid "Latest posts"
 msgstr "Последние посты"
 
-#: blog/templates/blog/base.html:89
+#: blog/templates/blog/base.html:88
 msgid "Most viewed posts"
 msgstr "Наиболее просматриваемые посты"
 
-#: blog/templates/blog/base.html:96
+#: blog/templates/blog/base.html:95
 msgid "Connect"
 msgstr "Связаться со мной"
 
-#: blog/templates/blog/base.html:108
+#: blog/templates/blog/base.html:107
 msgid "Telegram Channel"
 msgstr "Telegram-канал"
 
@@ -175,31 +171,51 @@ msgstr "По вашему запросу ничего не найдено"
 msgid "Search again"
 msgstr "Искать снова"
 
-#: blog/templates/blog/post/search.html:65
+#: blog/templates/blog/post/search.html:67
 msgid "Search for posts"
 msgstr "Искать посты"
 
-#: blog/templates/blog/post/search.html:66
+#: blog/templates/blog/post/search.html:68
 msgid "Find interesting content across the blog"
 msgstr "Найдите интересные материалы в блоге"
+
+#: blog/templates/blog/post/search.html:75
+msgid "Input text"
+msgstr "Введите запрос"
 
 #: blog/templates/pagination.html:8
 msgid "Previous"
 msgstr "Предыдущая"
 
 #: blog/templates/pagination.html:13
-#, python-format
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "\t\t\t\tPage %(page_number)s of %(total_pages)s\n"
+#| "\t\t\t"
 msgid ""
 "\n"
-"            Page <span class=\"text-white font-semibold\">%(page_number)s</span> of %(total_pages)s\n"
+"            Page %(page_number)s of %(total_pages)s\n"
 "        "
 msgstr ""
 "\n"
-"Страница <span class=\"text-white font-semibold\">%(page_number)s</span> из %(total_pages)s"
+"Страница %(page_number)s из %(total_pages)s"
 
 #: blog/templates/pagination.html:21
 msgid "Next"
 msgstr "Следующая"
+
+#~ msgid "This is my blog"
+#~ msgstr "Это мой блог"
+
+#, python-format
+#~ msgid ""
+#~ "\n"
+#~ "            Page <span class=\"text-white font-semibold\">%(page_number)s</span> of %(total_pages)s\n"
+#~ "        "
+#~ msgstr ""
+#~ "\n"
+#~ "Страница <span class=\"text-white font-semibold\">%(page_number)s</span> из %(total_pages)s"
 
 #, python-format
 #~ msgid ""
@@ -274,15 +290,6 @@ msgstr "Следующая"
 #~ msgstr[2] ""
 #~ "\n"
 #~ "Найдено %(total_results)s результатов"
-
-#, python-format
-#~ msgid ""
-#~ "\n"
-#~ "\t\t\t\tPage %(page_number)s of %(total_pages)s\n"
-#~ "\t\t\t"
-#~ msgstr ""
-#~ "\n"
-#~ "Страница %(page_number)s из %(total_pages)s"
 
 #~ msgid "name"
 #~ msgstr "имя"
