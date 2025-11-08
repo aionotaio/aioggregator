@@ -11,7 +11,7 @@
 
     <span class="text-gray-400">
         {% blocktrans with page_number=page.number total_pages=page.paginator.num_pages %}
-            Page <span class="text-white font-semibold">{{ page_number }}</span> of {{ total_pages }}
+            Page {{ page_number }} of {{ total_pages }}
         {% endblocktrans %}
     </span>
 

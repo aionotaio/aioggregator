@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-11-08 02:42+0000\n"
-"PO-Revision-Date: 2025-11-08 02:45+0000\n"
+"PO-Revision-Date: 2025-11-08 02:53+0000\n"
 "Last-Translator:   <root@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
@@ -129,7 +129,7 @@ msgstr ""
 
 #: main/templates/main/base.html:157
 msgid "Connect with me"
-msgstr "Свяжитесь со мной"
+msgstr "Связаться со мной"
 
 #: main/templates/main/base.html:172
 msgid "Telegram Channel"
