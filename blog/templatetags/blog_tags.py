@@ -1,4 +1,6 @@
+import markdown
 from django import template
+from django.utils.safestring import mark_safe
 
 from ..models import Post
 from ..views import r
@@ -6,6 +8,10 @@ from ..views import r
 
 register = template.Library()
 
+
+@register.filter(name='markdown')
+def markdown_format(text):
+	return mark_safe(markdown.markdown(text))
 
 @register.simple_tag
 def total_posts():

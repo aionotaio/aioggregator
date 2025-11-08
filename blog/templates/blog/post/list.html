@@ -1,5 +1,6 @@
 {% extends "blog/base.html" %}
 {% load i18n %}
+{% load blog_tags %}
 
 {% block title %}{% trans "Blog" %}{% endblock title %}
 
@@ -24,7 +25,9 @@
                 <div class="flex justify-between items-start mb-4">
                     <h2 class="text-2xl font-semibold text-white hover:text-gray-300 transition-colors">
                         <a href="{{ post.get_absolute_url }}">
-                            {{ post.name }}
+                            <div class="break-all">
+                                {{ post.name|linebreaks }}
+                            </div>
                         </a>
                     </h2>
                     <span class="text-sm text-gray-500">
@@ -50,7 +53,7 @@
                 {% endif %}
 
                 <div class="text-gray-400 leading-relaxed">
-                    {{ post.body|truncatechars:30|linebreaks }}
+                    {{ post.body|markdown|truncatechars:30 }}
                 </div>
 
                 <div class="mt-4 pt-4 border-t border-gray-800">

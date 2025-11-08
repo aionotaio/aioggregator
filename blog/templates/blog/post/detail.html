@@ -1,12 +1,17 @@
 {% extends "blog/base.html" %}
 {% load i18n %}
+{% load blog_tags %}
 
 {% block title %}{{ post.name }}{% endblock %}
 
 {% block content %}
     <article class="bg-gray-900 rounded-xl p-8">
         <header class="mb-8">
-            <h1 class="text-4xl font-bold text-white mb-4">{{ post.name }}</h1>
+            <h1 class="text-4xl font-bold text-white mb-4">
+                <div class="break-all">
+                    {{ post.name|linebreaks }}
+                </div>
+            </h1>
             
             <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-gray-400">
                 <div class="flex items-center space-x-4">
@@ -45,7 +50,7 @@
         <div class="prose prose-invert max-w-none">
             <div class="text-gray-300 leading-relaxed text-lg">
                 <div class="break-all">
-                    {{ post.body|linebreaks }}
+                    {{ post.body|markdown }}
                 </div>
             </div>
         </div>
