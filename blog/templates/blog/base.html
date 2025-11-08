@@ -10,26 +10,22 @@
     <title>{% block title %}{% trans "Blog" %}{% endblock title %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .selected {
-            @apply bg-gray-800 text-white;
-        }
-    </style>
+    <link rel="stylesheet" href="{% static "css/blog.css" %}">
 </head>
 <body class="bg-black text-gray-300 min-h-screen">
     <div class="container mx-auto px-4 py-8">
         <header class="flex justify-between items-center mb-12 border-b border-gray-800 pb-6">
             <div class="flex items-center space-x-8">
                 {% get_current_language as LANGUAGE_CODE %}
-                <a href="/{{ LANGUAGE_CODE }}/" class="text-gray-400 hover:text-white transition-colors">
+                <a href="/{{ LANGUAGE_CODE }}/" class="text-gray-400 hover:text-white transition-colors fade-in-left">
                     <i class="fas fa-code mr-2"></i>Aioggregator
                 </a>
-                <a href="/{{ LANGUAGE_CODE }}/blog" class="text-2xl font-bold text-white hover:text-gray-400 transition-colors">
+                <a href="/{{ LANGUAGE_CODE }}/blog" class="text-2xl font-bold text-white hover:text-gray-400 transition-colors fade-in-left stagger-1">
                     <i class="fas fa-blog mr-2"></i>{% trans "Blog" %}
                 </a>
             </div>
             
-            <div class="relative group">
+            <div class="relative group fade-in-right">
                 {% get_available_languages as LANGUAGES %}
                 {% get_language_info_list for LANGUAGES as languages %}
                 <button class="flex items-center space-x-2 px-4 py-2 bg-gray-900 rounded-lg hover:bg-gray-800 transition-colors">
@@ -58,17 +54,17 @@
             </main>
 
             <aside class="lg:w-80 space-y-8">
-                <div class="bg-gray-900 rounded-xl p-6">
-                    <h2 class="text-xl font-bold text-white mb-4">
+                <div class="bg-gray-900 rounded-xl p-6 fade-in-right stagger-1">
+                    <h2 class="text-xl font-bold text-white mb-4 fade-in-right">
                         <i class="fas fa-newspaper mr-2"></i>{% trans "Blog" %}
                     </h2>
                     
-                    <a href="{% url 'blog:post_search' %}" class="inline-flex items-center space-x-2 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition-colors mb-4">
+                    <a href="{% url 'blog:post_search' %}" class="inline-flex items-center space-x-2 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition-colors mb-4 fade-in-right stagger-2">
                         <i class="fas fa-search"></i>
                         <span>{% trans "Search" %}</span>
                     </a>
                     
-                    <div class="text-sm text-gray-400 mb-6">
+                    <div class="text-sm text-gray-400 mb-6 fade-in-right stagger-2">
                         {% total_posts as post_count %}
                         {% blocktrans count total_posts=post_count %}
                             I've written <span class="text-white font-semibold">{{ total_posts }}</span> post so far!
@@ -77,14 +73,14 @@
                         {% endblocktrans %}
                     </div>
 
-                    <div class="mb-6">
+                    <div class="mb-6 fade-in-right stagger-3">
                         <h3 class="font-semibold text-white mb-3">
                             <i class="fas fa-clock mr-2"></i>{% trans "Latest posts" %}
                         </h3>
                         {% show_latest_posts 3 %}
                     </div>
 
-                    <div>
+                    <div class="fade-in-right stagger-4">
                         <h3 class="font-semibold text-white mb-3">
                             <i class="fas fa-fire mr-2"></i>{% trans "Most viewed posts" %}
                         </h3>
@@ -92,18 +88,18 @@
                     </div>
                 </div>
 
-                <div class="bg-gray-900 rounded-xl p-6">
+                <div class="bg-gray-900 rounded-xl p-6 fade-in-right stagger-5">
                     <h3 class="font-semibold text-white mb-4">{% trans "Connect" %}</h3>
                     <div class="space-y-3">
-                        <a href="https://github.com/aionotaio" class="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors">
+                        <a href="https://github.com/aionotaio" class="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors fade-in-right">
                             <i class="fab fa-github text-lg"></i>
                             <span>GitHub</span>
                         </a>
-                        <a href="https://t.me/tls_requests" class="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors">
+                        <a href="https://t.me/tls_requests" class="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors fade-in-right stagger-1">
                             <i class="fab fa-telegram text-lg"></i>
                             <span>Telegram</span>
                         </a>
-                        <a href="https://t.me/touching_code" class="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors">
+                        <a href="https://t.me/touching_code" class="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors fade-in-right stagger-2">
                             <i class="fab fa-telegram-plane text-lg"></i>
                             <span>{% trans "Telegram Channel" %}</span>
                         </a>
@@ -112,5 +108,39 @@
             </aside>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right, .fade-in');
+            
+            function isElementInViewport(el) {
+                const rect = el.getBoundingClientRect();
+                return (
+                    rect.top >= 0 &&
+                    rect.left >= 0 &&
+                    rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                    rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+                );
+            }
+            
+            function handleScrollAnimation() {
+                animatedElements.forEach(element => {
+                    if (isElementInViewport(element)) {
+                        element.classList.add('animate-in');
+                    }
+                });
+            }
+            
+            setTimeout(handleScrollAnimation, 100);
+            
+            window.addEventListener('scroll', handleScrollAnimation);
+            
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right, .fade-in').forEach(el => {
+                    el.classList.add('animate-in');
+                });
+            }, 300);
+        });        
+    </script>
 </body>
 </html>

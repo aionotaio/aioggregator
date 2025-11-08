@@ -8,22 +8,22 @@
     <title>{% block title %}{% trans "Aioggregator" %}{% endblock title %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{% static "css/main.css" %}" >
+    <link rel="stylesheet" href="{% static "css/main.css" %}">
 </head>
 <body class="bg-black text-gray-300 min-h-screen">
     <div class="container mx-auto px-4 py-8">
         <header class="flex justify-between items-center mb-16 border-b border-gray-800 pb-6">
             <div class="flex items-center space-x-8">
                 {% get_current_language as LANGUAGE_CODE %}
-                <a href="/{{ LANGUAGE_CODE }}/" class="text-2xl font-bold text-white hover:text-gray-400 transition-colors">
+                <a href="/{{ LANGUAGE_CODE }}/" class="text-2xl font-bold text-white hover:text-gray-400 transition-colors fade-in-left">
                     <i class="fas fa-code mr-2"></i>Aioggregator
                 </a>
-                <a href="/{{ LANGUAGE_CODE }}/blog" class="text-gray-400 hover:text-white transition-colors">
+                <a href="/{{ LANGUAGE_CODE }}/blog" class="text-gray-400 hover:text-white transition-colors fade-in-left stagger-1">
                     <i class="fas fa-blog mr-2"></i>{% trans "Blog" %}
                 </a>
             </div>
-            
-            <div class="relative group">
+
+            <div class="relative group fade-in-right">
                 {% get_available_languages as LANGUAGES %}
                 {% get_language_info_list for LANGUAGES as languages %}
                 <button class="flex items-center space-x-2 px-4 py-2 bg-gray-900 rounded-lg hover:bg-gray-800 transition-colors">
@@ -46,20 +46,20 @@
             </div>
         </header>
 
-        <div class="flex flex-col lg:flex-row gap-12 items-center">
+       <div class="flex flex-col lg:flex-row gap-12 items-center">
             <main class="flex-1">
                 {% block content %}
                     <div class="text-center lg:text-left">
-                        <h1 class="text-5xl lg:text-6xl font-bold text-white mb-6">
+                        <h1 class="text-5xl lg:text-6xl font-bold text-white mb-6 fade-in-up">
                             aionotaio
                         </h1>
                         <div class="space-y-6 text-lg text-gray-400 max-w-2xl">
-                            <p class="leading-relaxed">
+                            <p class="leading-relaxed fade-in-up stagger-1">
                                 {% blocktrans %}
-                                    I’m a Python backend developer who builds reliable and scalable systems.
+                                    I'm a Python backend developer who builds reliable and scalable systems.
                                 {% endblocktrans %}
                             </p>
-                            <p class="leading-relaxed">
+                            <p class="leading-relaxed fade-in-up stagger-2">
                                 {% blocktrans %}
                                     I work with 
                                     <span class="tooltip tech-highlight">
@@ -85,9 +85,10 @@
                                     and more. You can see my full tech stack on GitHub.
                                 {% endblocktrans %}
                             </p>
-                            <p class="leading-relaxed">
+                            </p>
+                            <p class="leading-relaxed fade-in-up stagger-3">
                                 {% blocktrans %}
-                                    Over the past few years, I’ve been building scalable APIs, Telegram bots, and various scripts for unique use cases, as well as developing end-to-end tests and automation with
+                                    Over the past few years, I've been building scalable APIs, Telegram bots, and various scripts for unique use cases, as well as developing end-to-end tests and automation with
                                     <span class="tooltip tech-highlight">
                                         Playwright
                                         <span class="tooltiptext">End-to-end test framework for modern web apps</span>
@@ -99,7 +100,7 @@
                                     </span>.
                                 {% endblocktrans %}
                             </p>
-                            <p class="leading-relaxed">
+                            <p class="leading-relaxed fade-in-up stagger-4">
                                 {% blocktrans %}
                                     I value clean code, solid architecture, and solutions that simply work. 
                                 {% endblocktrans %}
@@ -110,21 +111,21 @@
             </main>
 
             <aside class="lg:w-80 space-y-6">
-                <div class="bg-gray-900 rounded-xl p-6 text-center">
+                <div class="bg-gray-900 rounded-xl p-6 text-center fade-in-right stagger-3">
                     <h3 class="font-semibold text-white mb-4">{% trans "Connect with me" %}</h3>
                     <div class="space-y-4">
                         <a href="https://github.com/aionotaio" 
-                           class="flex items-center justify-center space-x-3 bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg transition-colors">
+                           class="flex items-center justify-center space-x-3 bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 fade-in-right stagger-1">
                             <i class="fab fa-github text-xl"></i>
                             <span class="font-medium">GitHub</span>
                         </a>
                         <a href="https://t.me/tls_requests" 
-                           class="flex items-center justify-center space-x-3 bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg transition-colors">
+                           class="flex items-center justify-center space-x-3 bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 fade-in-right stagger-2">
                             <i class="fab fa-telegram text-xl"></i>
                             <span class="font-medium">Telegram</span>
                         </a>
                         <a href="https://t.me/touching_code" 
-                           class="flex items-center justify-center space-x-3 bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg transition-colors">
+                           class="flex items-center justify-center space-x-3 bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 fade-in-right stagger-3">
                             <i class="fab fa-telegram-plane text-xl"></i>
                             <span class="font-medium">{% trans "Telegram Channel" %}</span>
                         </a>
@@ -133,5 +134,39 @@
             </aside>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right, .fade-in');
+            
+            function isElementInViewport(el) {
+                const rect = el.getBoundingClientRect();
+                return (
+                    rect.top >= 0 &&
+                    rect.left >= 0 &&
+                    rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                    rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+                );
+            }
+            
+            function handleScrollAnimation() {
+                animatedElements.forEach(element => {
+                    if (isElementInViewport(element)) {
+                        element.classList.add('animate-in');
+                    }
+                });
+            }
+            
+            setTimeout(handleScrollAnimation, 100);
+            
+            window.addEventListener('scroll', handleScrollAnimation);
+            
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right, .fade-in').forEach(el => {
+                    el.classList.add('animate-in');
+                });
+            }, 300);
+        });        
+    </script>
 </body>
 </html>

@@ -1,15 +1,15 @@
 {% load i18n %}
 
-<div class="flex justify-center items-center space-x-6">
+<div class="flex justify-center items-center space-x-6 fade-in">
     {% if page.has_previous %}
         <a href="?page={{ page.previous_page_number }}" 
-           class="flex items-center space-x-2 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition-colors">
+           class="flex items-center space-x-2 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition-all duration-300 transform hover:scale-105 border border-gray-700 fade-in-left">
             <i class="fas fa-chevron-left"></i>
             <span>{% trans "Previous" %}</span>
         </a>
     {% endif %}
 
-    <span class="text-gray-400">
+    <span class="text-gray-400 fade-in">
         {% blocktrans with page_number=page.number total_pages=page.paginator.num_pages %}
             Page {{ page_number }} of {{ total_pages }}
         {% endblocktrans %}
@@ -17,7 +17,7 @@
 
     {% if page.has_next %}
         <a href="?page={{ page.next_page_number }}" 
-           class="flex items-center space-x-2 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition-colors">
+           class="flex items-center space-x-2 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition-all duration-300 transform hover:scale-105 border border-gray-700 fade-in-right">
             <span>{% trans "Next" %}</span>
             <i class="fas fa-chevron-right"></i>
         </a>

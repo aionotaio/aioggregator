@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-08 04:32+0000\n"
-"PO-Revision-Date: 2025-11-08 02:53+0000\n"
+"POT-Creation-Date: 2025-11-08 07:12+0000\n"
+"PO-Revision-Date: 2025-11-08 07:08+0000\n"
 "Last-Translator:   <root@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
@@ -36,7 +36,7 @@ msgstr "Язык"
 #: main/templates/main/base.html:58
 msgid ""
 "\n"
-"                                    I’m a Python backend developer who "
+"                                    I'm a Python backend developer who "
 "builds reliable and scalable systems.\n"
 "                                "
 msgstr ""
@@ -115,10 +115,10 @@ msgstr ""
 "</span>\n"
 "и не только. Полный стек можно посмотреть на моём GitHub."
 
-#: main/templates/main/base.html:89
+#: main/templates/main/base.html:90
 msgid ""
 "\n"
-"                                    Over the past few years, I’ve been "
+"                                    Over the past few years, I've been "
 "building scalable APIs, Telegram bots, and various scripts for unique use "
 "cases, as well as developing end-to-end tests and automation with\n"
 "                                    <span class=\"tooltip tech-highlight\">\n"
@@ -150,7 +150,7 @@ msgstr ""
 "браузеров</span>\n"
 "</span>."
 
-#: main/templates/main/base.html:103
+#: main/templates/main/base.html:104
 msgid ""
 "\n"
 "                                    I value clean code, solid architecture, "
@@ -161,11 +161,11 @@ msgstr ""
 "Я ценю чистый код, продуманную архитектуру и решения, которые попросту "
 "работают."
 
-#: main/templates/main/base.html:114
+#: main/templates/main/base.html:115
 msgid "Connect with me"
 msgstr "Связаться со мной"
 
-#: main/templates/main/base.html:129
+#: main/templates/main/base.html:130
 msgid "Telegram Channel"
 msgstr "Telegram Channel"
 

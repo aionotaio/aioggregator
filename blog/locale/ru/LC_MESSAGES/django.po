@@ -8,15 +8,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-08 04:32+0000\n"
-"PO-Revision-Date: 2025-11-08 04:32+0000\n"
+"POT-Creation-Date: 2025-11-08 07:12+0000\n"
+"PO-Revision-Date: 2025-11-08 07:07+0000\n"
 "Last-Translator:   <root@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Translated-Using: django-rosetta 0.10.2\n"
 
 #: blog/forms.py:6
@@ -35,62 +36,63 @@ msgstr "создано"
 msgid "updated at"
 msgstr "обновлено"
 
-#: blog/templates/blog/base.html:9 blog/templates/blog/base.html:24
-#: blog/templates/blog/base.html:62 blog/templates/blog/post/list.html:4
-#: blog/templates/blog/post/list.html:8
+#: blog/templates/blog/base.html:10 blog/templates/blog/base.html:28
+#: blog/templates/blog/base.html:63 blog/templates/blog/post/list.html:5
+#: blog/templates/blog/post/list.html:9
 msgid "Blog"
 msgstr "Блог"
 
-#: blog/templates/blog/base.html:27
-msgid "Main"
-msgstr "Главная страница"
-
-#: blog/templates/blog/base.html:36
+#: blog/templates/blog/base.html:37
 msgid "Language"
 msgstr "Язык"
 
-#: blog/templates/blog/base.html:67 blog/templates/blog/post/search.html:5
-#: blog/templates/blog/post/search.html:80
+#: blog/templates/blog/base.html:68 blog/templates/blog/post/search.html:5
+#: blog/templates/blog/post/search.html:81
 msgid "Search"
 msgstr "Поиск"
 
-#: blog/templates/blog/base.html:72
+#: blog/templates/blog/base.html:73
 #, python-format
 msgid ""
 "\n"
-"                            I've written <span class=\"text-white font-semibold\">%(total_posts)s</span> post so far!\n"
+"                            I've written <span class=\"text-white font-"
+"semibold\">%(total_posts)s</span> post so far!\n"
 "                        "
 msgid_plural ""
 "\n"
-"                            I've written <span class=\"text-white font-semibold\">%(total_posts)s</span> posts so far!\n"
+"                            I've written <span class=\"text-white font-"
+"semibold\">%(total_posts)s</span> posts so far!\n"
 "                        "
 msgstr[0] ""
 "\n"
-"Был создан <span class=\"text-white font-semibold\">%(total_posts)s </span>пост"
+"Был создан <span class=\"text-white font-semibold\">%(total_posts)s </"
+"span>пост"
 msgstr[1] ""
 "\n"
-"Было создано <span class=\"text-white font-semibold\">%(total_posts)s</span> поста"
+"Было создано <span class=\"text-white font-semibold\">%(total_posts)s</span> "
+"поста"
 msgstr[2] ""
 "\n"
-"Было создано <span class=\"text-white font-semibold\">%(total_posts)s</span> постов"
+"Было создано <span class=\"text-white font-semibold\">%(total_posts)s</span> "
+"постов"
 
-#: blog/templates/blog/base.html:81
+#: blog/templates/blog/base.html:82
 msgid "Latest posts"
 msgstr "Последние посты"
 
-#: blog/templates/blog/base.html:88
+#: blog/templates/blog/base.html:89
 msgid "Most viewed posts"
 msgstr "Наиболее просматриваемые посты"
 
-#: blog/templates/blog/base.html:95
+#: blog/templates/blog/base.html:96
 msgid "Connect"
 msgstr "Связаться со мной"
 
-#: blog/templates/blog/base.html:107
+#: blog/templates/blog/base.html:108
 msgid "Telegram Channel"
 msgstr "Telegram-канал"
 
-#: blog/templates/blog/post/detail.html:20
+#: blog/templates/blog/post/detail.html:25
 #, python-format
 msgid ""
 "\n"
@@ -110,11 +112,11 @@ msgstr[2] ""
 "\n"
 "%(total_views)s просмотров"
 
-#: blog/templates/blog/post/detail.html:55
+#: blog/templates/blog/post/detail.html:62
 msgid "Back to all posts"
 msgstr "Вернуться ко всем постам"
 
-#: blog/templates/blog/post/list.html:13
+#: blog/templates/blog/post/list.html:14
 #, python-format
 msgid ""
 "\n"
@@ -124,11 +126,11 @@ msgstr ""
 "\n"
 "Посты с тегом \"%(tag_name)s\""
 
-#: blog/templates/blog/post/list.html:39
+#: blog/templates/blog/post/list.html:42
 msgid "Tags:"
 msgstr "Теги:"
 
-#: blog/templates/blog/post/list.html:59
+#: blog/templates/blog/post/list.html:62
 #: blog/templates/blog/post/search.html:42
 msgid "Read more"
 msgstr "Подробнее"
@@ -163,19 +165,19 @@ msgstr[2] ""
 "\n"
 "Найдено %(total_results)s постов"
 
-#: blog/templates/blog/post/search.html:49
+#: blog/templates/blog/post/search.html:50
 msgid "There are no results for your query"
 msgstr "По вашему запросу ничего не найдено"
 
-#: blog/templates/blog/post/search.html:58
-msgid "Search again"
-msgstr "Искать снова"
+#: blog/templates/blog/post/search.html:54
+msgid "Try again"
+msgstr "Попробовать снова"
 
-#: blog/templates/blog/post/search.html:67
+#: blog/templates/blog/post/search.html:66
 msgid "Search for posts"
 msgstr "Искать посты"
 
-#: blog/templates/blog/post/search.html:68
+#: blog/templates/blog/post/search.html:67
 msgid "Find interesting content across the blog"
 msgstr "Найдите интересные материалы в блоге"
 
@@ -188,11 +190,7 @@ msgid "Previous"
 msgstr "Предыдущая"
 
 #: blog/templates/pagination.html:13
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "\t\t\t\tPage %(page_number)s of %(total_pages)s\n"
-#| "\t\t\t"
+#, python-format
 msgid ""
 "\n"
 "            Page %(page_number)s of %(total_pages)s\n"
@@ -205,17 +203,25 @@ msgstr ""
 msgid "Next"
 msgstr "Следующая"
 
+#~ msgid "Search again"
+#~ msgstr "Искать снова"
+
+#~ msgid "Main"
+#~ msgstr "Главная страница"
+
 #~ msgid "This is my blog"
 #~ msgstr "Это мой блог"
 
 #, python-format
 #~ msgid ""
 #~ "\n"
-#~ "            Page <span class=\"text-white font-semibold\">%(page_number)s</span> of %(total_pages)s\n"
+#~ "            Page <span class=\"text-white font-"
+#~ "semibold\">%(page_number)s</span> of %(total_pages)s\n"
 #~ "        "
 #~ msgstr ""
 #~ "\n"
-#~ "Страница <span class=\"text-white font-semibold\">%(page_number)s</span> из %(total_pages)s"
+#~ "Страница <span class=\"text-white font-semibold\">%(page_number)s</span> "
+#~ "из %(total_pages)s"
 
 #, python-format
 #~ msgid ""
