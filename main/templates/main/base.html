@@ -8,6 +8,7 @@
     <title>{% block title %}{% trans "Aioggregator" %}{% endblock title %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static "css/main.css" %}" >
 </head>
 <body class="bg-black text-gray-300 min-h-screen">
     <div class="container mx-auto px-4 py-8">
@@ -60,12 +61,42 @@
                             </p>
                             <p class="leading-relaxed">
                                 {% blocktrans %}
-                                    I work with Django, FastAPI, PostgreSQL, Docker, Redis, RabbitMQ and more. You can see my full tech stack on GitHub.
+                                    I work with 
+                                    <span class="tooltip tech-highlight">
+                                        Django,
+                                        <span class="tooltiptext">High-level Python web framework that encourages rapid development and clean, pragmatic design</span>
+                                    </span>                                    
+                                    <span class="tooltip tech-highlight">
+                                        FastAPI,
+                                        <span class="tooltiptext">Modern, fast web framework for building APIs with Python based on standard Python type hints</span>
+                                    </span>
+                                    <span class="tooltip tech-highlight">
+                                        PostgreSQL,
+                                        <span class="tooltiptext">Powerful, open source object-relational database system emphasizing extensibility and SQL compliance</span>
+                                    </span>                                     
+                                    <span class="tooltip tech-highlight">
+                                        Docker,
+                                        <span class="tooltiptext">Open platform for developing, shipping, and running applications in containers</span>
+                                    </span>
+                                    <span class="tooltip tech-highlight">
+                                        RabbitMQ,
+                                        <span class="tooltiptext">Open-source message broker that facilitates communication between different applications</span>
+                                    </span>                                     
+                                    and more. You can see my full tech stack on GitHub.
                                 {% endblocktrans %}
                             </p>
                             <p class="leading-relaxed">
                                 {% blocktrans %}
-                                    Over the past few years, I’ve been building scalable APIs, Telegram bots, and various scripts for unique use cases, as well as developing end-to-end tests and automation with Playwright and Selenium.
+                                    Over the past few years, I’ve been building scalable APIs, Telegram bots, and various scripts for unique use cases, as well as developing end-to-end tests and automation with
+                                    <span class="tooltip tech-highlight">
+                                        Playwright
+                                        <span class="tooltiptext">End-to-end test framework for modern web apps</span>
+                                    </span>
+                                    and
+                                    <span class="tooltip tech-highlight">
+                                        Selenium
+                                        <span class="tooltiptext">Suite of tools for automating web browsers</span>
+                                    </span>.
                                 {% endblocktrans %}
                             </p>
                             <p class="leading-relaxed">
