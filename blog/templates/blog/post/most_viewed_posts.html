@@ -1,7 +1,11 @@
-<ul>
+<ul class="space-y-3">
     {% for post in most_viewed %}
         <li>
-            <a href="{{ post.get_absolute_url }}">{{ post.name }}</a>
+            <a href="{{ post.get_absolute_url }}" 
+               class="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors group">
+                <i class="fas fa-fire text-xs text-orange-500"></i>
+                <span class="line-clamp-1">{{ post.name }}</span>
+            </a>
         </li>
     {% endfor %}
 </ul>

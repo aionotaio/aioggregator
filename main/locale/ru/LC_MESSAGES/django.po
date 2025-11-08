@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-08 01:06+0000\n"
-"PO-Revision-Date: 2025-11-08 01:09+0000\n"
+"POT-Creation-Date: 2025-11-08 01:21+0000\n"
+"PO-Revision-Date: 2025-11-08 01:26+0000\n"
 "Last-Translator:   <root@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
@@ -23,70 +23,82 @@ msgstr ""
 msgid "Aioggregator"
 msgstr "Aioggregator"
 
-#: main/templates/main/base.html:13
-msgid "Main"
-msgstr "Главная страница"
-
-#: main/templates/main/base.html:14
+#: main/templates/main/base.html:21
 msgid "Blog"
 msgstr "Блог"
 
-#: main/templates/main/base.html:19
+#: main/templates/main/base.html:32
 msgid "Language"
 msgstr "Язык"
 
-#: main/templates/main/base.html:36
+#: main/templates/main/base.html:60
+#| msgid ""
+#| "\n"
+#| "                    I’m a Python backend developer who builds reliable and scalable systems.\n"
+#| "                "
 msgid ""
 "\n"
-"                    I’m a Python backend developer who builds reliable and scalable systems.\n"
-"                "
+"                                    I’m a Python backend developer who builds reliable and scalable systems.\n"
+"                                "
 msgstr ""
 "\n"
 "Я — Python backend-разработчик, создающий надёжные и масштабируемые системы."
 
-#: main/templates/main/base.html:41
+#: main/templates/main/base.html:65
 #| msgid ""
 #| "\n"
-#| "                    I am fully comfortable with modern technologies such as Django, FastAPI, PostgreSQL, Docker, CI/CD etc.\n"
-#| "                    You can check my full stack on my Github\n"
+#| "                    I work with Django, FastAPI, PostgreSQL, Docker, Redis, RabbitMQ and more. You can see my full tech stack on GitHub.\n"
 #| "                "
 msgid ""
 "\n"
-"                    I work with Django, FastAPI, PostgreSQL, Docker, Redis, RabbitMQ and more. You can see my full tech stack on GitHub.\n"
-"                "
+"                                    I work with Django, FastAPI, PostgreSQL, Docker, Redis, RabbitMQ and more. You can see my full tech stack on GitHub.\n"
+"                                "
 msgstr ""
 "\n"
 "В своей работе использую Django, FastAPI, PostgreSQL, Docker, Redis, RabbitMQ и не только. Полный стек можно посмотреть на моём GitHub."
 
-#: main/templates/main/base.html:46
+#: main/templates/main/base.html:70
+#| msgid ""
+#| "\n"
+#| "                    Over the past few years, I’ve been building scalable APIs, Telegram bots, and various scripts for unique use cases, as well as developing end-to-end tests and automation with Playwright and Selenium.\n"
+#| "                "
 msgid ""
 "\n"
-"                    Over the past few years, I’ve been building scalable APIs, Telegram bots, and various scripts for unique use cases, as well as developing end-to-end tests and automation with Playwright and Selenium.\n"
-"                "
+"                                    Over the past few years, I’ve been building scalable APIs, Telegram bots, and various scripts for unique use cases, as well as developing end-to-end tests and automation with Playwright and Selenium.\n"
+"                                "
 msgstr ""
 "\n"
 "За последние несколько лет я создавал масштабируемые API, Telegram-ботов и различные скрипты под уникальные задачи, а также занимался разработкой end-to-end тестов и автоматизацией с помощью Playwright и Selenium."
 
-#: main/templates/main/base.html:51
+#: main/templates/main/base.html:75
+#| msgid ""
+#| "\n"
+#| "                    I value clean code, solid architecture, and solutions that simply work. \n"
+#| "                "
 msgid ""
 "\n"
-"                    I value clean code, solid architecture, and solutions that simply work. \n"
-"                "
+"                                    I value clean code, solid architecture, and solutions that simply work. \n"
+"                                "
 msgstr ""
 "\n"
 "Я ценю чистый код, продуманную архитектуру и решения, которые попросту работают."
 
-#: main/templates/main/base.html:58
-msgid "GitHub"
-msgstr "GitHub"
+#: main/templates/main/base.html:87
+msgid "Connect with me"
+msgstr "Свяжитесь со мной"
 
-#: main/templates/main/base.html:59
-msgid "Telegram"
-msgstr "Telegram"
-
-#: main/templates/main/base.html:60
+#: main/templates/main/base.html:102
 msgid "Telegram Channel"
 msgstr "Telegram Channel"
+
+#~ msgid "Main"
+#~ msgstr "Главная страница"
+
+#~ msgid "GitHub"
+#~ msgstr "GitHub"
+
+#~ msgid "Telegram"
+#~ msgstr "Telegram"
 
 #~ msgid ""
 #~ "\n"

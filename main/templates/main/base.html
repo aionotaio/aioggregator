@@ -6,58 +6,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}{% trans "Aioggregator" %}{% endblock title %}</title>
-    <link href="{% static "css/blog.css" %}" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
-    <div id="header">
-        <a href="/" class="logo">{% trans "Main" %}</a>
-        <a href="/blog" class="logo">{% trans "Blog" %}</a>
-        {% get_current_language as LANGUAGE_CODE %}
-        {% get_available_languages as LANGUAGES %}
-        {% get_language_info_list for LANGUAGES as languages %}
-        <div class="languages">
-            <p>{% trans "Language" %}:</p>
-            <ul class="languages">
-                {% for language in languages %}
-                    <li>
-                        <a href="/{{ language.code }}"
-                            {% if language.code == LANGUAGE_CODE %} class="selected"{% endif %}>
-                            {{ language.name_local }}
+<body class="bg-black text-gray-300 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <header class="flex justify-between items-center mb-16 border-b border-gray-800 pb-6">
+            <div class="flex items-center space-x-8">
+                <a href="/" class="text-2xl font-bold text-white hover:text-gray-400 transition-colors">
+                    <i class="fas fa-code mr-2"></i>Aioggregator
+                </a>
+                <a href="/blog" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fas fa-blog mr-2"></i>{% trans "Blog" %}
+                </a>
+            </div>
+            
+            <div class="relative group">
+                {% get_current_language as LANGUAGE_CODE %}
+                {% get_available_languages as LANGUAGES %}
+                {% get_language_info_list for LANGUAGES as languages %}
+                <button class="flex items-center space-x-2 px-4 py-2 bg-gray-900 rounded-lg hover:bg-gray-800 transition-colors">
+                    <i class="fas fa-globe"></i>
+                    <span>{% trans "Language" %}</span>
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </button>
+                <div class="absolute right-0 mt-2 w-48 bg-gray-900 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-10">
+                    <ul class="py-2">
+                        {% for language in languages %}
+                            <li>
+                                <a href="/{{ language.code }}"
+                                   class="block px-4 py-2 hover:bg-gray-800 transition-colors {% if language.code == LANGUAGE_CODE %}bg-gray-800 text-white{% endif %}">
+                                    {{ language.name_local }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex flex-col lg:flex-row gap-12 items-center">
+            <main class="flex-1">
+                {% block content %}
+                    <div class="text-center lg:text-left">
+                        <h1 class="text-5xl lg:text-6xl font-bold text-white mb-6">
+                            aionotaio
+                        </h1>
+                        <div class="space-y-6 text-lg text-gray-400 max-w-2xl">
+                            <p class="leading-relaxed">
+                                {% blocktrans %}
+                                    I’m a Python backend developer who builds reliable and scalable systems.
+                                {% endblocktrans %}
+                            </p>
+                            <p class="leading-relaxed">
+                                {% blocktrans %}
+                                    I work with Django, FastAPI, PostgreSQL, Docker, Redis, RabbitMQ and more. You can see my full tech stack on GitHub.
+                                {% endblocktrans %}
+                            </p>
+                            <p class="leading-relaxed">
+                                {% blocktrans %}
+                                    Over the past few years, I’ve been building scalable APIs, Telegram bots, and various scripts for unique use cases, as well as developing end-to-end tests and automation with Playwright and Selenium.
+                                {% endblocktrans %}
+                            </p>
+                            <p class="leading-relaxed">
+                                {% blocktrans %}
+                                    I value clean code, solid architecture, and solutions that simply work. 
+                                {% endblocktrans %}
+                            </p>
+                        </div>
+                    </div>
+                {% endblock content %}
+            </main>
+
+            <aside class="lg:w-80 space-y-6">
+                <div class="bg-gray-900 rounded-xl p-6 text-center">
+                    <h3 class="font-semibold text-white mb-4">{% trans "Connect with me" %}</h3>
+                    <div class="space-y-4">
+                        <a href="https://github.com/aionotaio" 
+                           class="flex items-center justify-center space-x-3 bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg transition-colors">
+                            <i class="fab fa-github text-xl"></i>
+                            <span class="font-medium">GitHub</span>
                         </a>
-                    </li>
-                {% endfor %}
-            </ul>
+                        <a href="https://t.me/tls_requests" 
+                           class="flex items-center justify-center space-x-3 bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg transition-colors">
+                            <i class="fab fa-telegram text-xl"></i>
+                            <span class="font-medium">Telegram</span>
+                        </a>
+                        <a href="https://t.me/touching_code" 
+                           class="flex items-center justify-center space-x-3 bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg transition-colors">
+                            <i class="fab fa-telegram-plane text-xl"></i>
+                            <span class="font-medium">{% trans "Telegram Channel" %}</span>
+                        </a>
+                    </div>
+                </div>
+            </aside>
         </div>
-    </div>
-    <div id="content">
-        {% block content %}
-            <h1>aionotaio</h1>
-            <p>
-                {% blocktrans %}
-                    I’m a Python backend developer who builds reliable and scalable systems.
-                {% endblocktrans %}
-            </p>            
-            <p>
-                {% blocktrans %}
-                    I work with Django, FastAPI, PostgreSQL, Docker, Redis, RabbitMQ and more. You can see my full tech stack on GitHub.
-                {% endblocktrans %}
-            </p>
-            <p>
-                {% blocktrans %}
-                    Over the past few years, I’ve been building scalable APIs, Telegram bots, and various scripts for unique use cases, as well as developing end-to-end tests and automation with Playwright and Selenium.
-                {% endblocktrans %}
-            </p>
-            <p>
-                {% blocktrans %}
-                    I value clean code, solid architecture, and solutions that simply work. 
-                {% endblocktrans %}
-            </p>
-        {% endblock content %}
-    </div>
-    <div id="sidebar">
-        <a href="https://github.com/aionotaio" class="search">{% trans "GitHub" %}</a>
-        <a href="https://t.me/tls_requests" class="search">{% trans "Telegram" %}</a>
-        <a href="https://t.me/touching_code" class="search">{% trans "Telegram Channel" %}</a>
     </div>
 </body>
 </html>

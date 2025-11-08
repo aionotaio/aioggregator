@@ -1,40 +1,89 @@
 {% extends "blog/base.html" %}
 {% load i18n %}
-
 {% load blog_tags %}
 
 {% block title %}{% trans "Search" %}{% endblock %}
 
 {% block content %}
-	{% if query %}
-		<h1>
-			{% blocktrans with query=query %}
-				Posts containing "{{ query }}"
-			{% endblocktrans %}
-		</h1>
-		<h3>
-			{% blocktrans count total_results=results.count %}
-				Found {{ total_results }} result
-			{% plural %}
-				Found {{ total_results }} results
-			{% endblocktrans %}
-		</h3>
-		{% for post in results %}
-			<h4>
-			<a href="{{ post.get_absolute_url }}">
-				{{ post.name }}
-			</a>
-			</h4>
-			{{ post.body|truncatewords_html:12 }}
-		{% empty %}
-			<p>{% trans "There are no results for your query" %}</p>
-		{% endfor %}
-		<p><a href="{% url "blog:post_search" %}">{% trans "Search again" %}</a></p>
-	{% else %}
-		<h1>{% trans "Search for posts" %}</h1>
-		<form method="get">
-			{{ form.as_p }}
-			<input type="submit" value="{% trans "Search" %}">
-		</form>
-	{% endif %}
+    {% if query %}
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-white mb-4">
+                <i class="fas fa-search mr-3"></i>
+                {% blocktrans with query=query %}
+                    Posts containing "{{ query }}"
+                {% endblocktrans %}
+            </h1>
+            
+            <div class="bg-gray-900 rounded-lg p-4 mb-6">
+                <h3 class="text-lg font-semibold text-white">
+                    {% blocktrans count total_results=results.count %}
+                        Found {{ total_results }} result
+                    {% plural %}
+                        Found {{ total_results }} results
+                    {% endblocktrans %}
+                </h3>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            {% for post in results %}
+                <div class="bg-gray-900 rounded-xl p-6 hover:bg-gray-800 transition-colors">
+                    <h4 class="text-xl font-semibold text-white mb-3">
+                        <a href="{{ post.get_absolute_url }}" class="hover:text-gray-300 transition-colors">
+                            {{ post.name }}
+                        </a>
+                    </h4>
+                    <div class="text-gray-400">
+                        {{ post.body|truncatewords_html:30 }}
+                    </div>
+                    <div class="mt-4">
+                        <a href="{{ post.get_absolute_url }}" 
+                           class="text-blue-400 hover:text-blue-300 transition-colors text-sm">
+                            {% trans "Read more" %}
+                        </a>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="bg-gray-900 rounded-xl p-8 text-center">
+                    <i class="fas fa-search text-4xl text-gray-600 mb-4"></i>
+                    <p class="text-gray-400 text-lg">{% trans "There are no results for your query" %}</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="mt-8">
+            <a href="{% url 'blog:post_search' %}" 
+               class="inline-flex items-center space-x-2 bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg transition-colors">
+                <i class="fas fa-arrow-left"></i>
+                <span>{% trans "Search again" %}</span>
+            </a>
+        </div>
+    {% else %}
+        <div class="max-w-2xl mx-auto">
+            <div class="text-center mb-12">
+                <i class="fas fa-search text-6xl text-gray-600 mb-6"></i>
+                <h1 class="text-4xl font-bold text-white mb-4">{% trans "Search for posts" %}</h1>
+                <p class="text-gray-400 text-lg">{% trans "Find interesting content across the blog" %}</p>
+            </div>
+
+            <form method="get" class="bg-gray-900 rounded-xl p-8">
+                <div class="space-y-6">
+                    {% for field in form %}
+                        <div>
+                            <label class="block text-gray-300 mb-3 font-medium">
+                                {{ field.label }}
+                            </label>
+                            {{ field }}
+                        </div>
+                    {% endfor %}
+                    
+                    <button type="submit" 
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 px-6 rounded-lg transition-colors">
+                        <i class="fas fa-search mr-3"></i>
+                        {% trans "Search" %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    {% endif %}
 {% endblock %}
