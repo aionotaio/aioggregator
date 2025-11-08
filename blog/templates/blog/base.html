@@ -11,6 +11,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{% static "css/blog.css" %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'images/favicon.png' %}" >
 </head>
 <body class="bg-black text-gray-300 min-h-screen">
     <div class="container mx-auto px-4 py-8">
@@ -18,7 +19,7 @@
             <div class="flex items-center space-x-8">
                 {% get_current_language as LANGUAGE_CODE %}
                 <a href="/{{ LANGUAGE_CODE }}/" class="text-gray-400 hover:text-white transition-colors fade-in-left">
-                    <i class="fas fa-code mr-2"></i>Aioggregator
+                    <i class="fas fa-code mr-2"></i>aioggregator
                 </a>
                 <a href="/{{ LANGUAGE_CODE }}/blog" class="text-2xl font-bold text-white hover:text-gray-400 transition-colors fade-in-left stagger-1">
                     <i class="fas fa-blog mr-2"></i>{% trans "Blog" %}
