@@ -3,17 +3,15 @@ FROM python:3.10-alpine AS builder
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-RUN apk add --no-cache \
-    gettext
-
 WORKDIR /app
-
-RUN pip install --no-cache-dir --upgrade pip poetry
 
 COPY pyproject.toml poetry.lock /app/
 
+RUN pip install --no-cache-dir poetry \
+    && apk add --no-cache gettext
+
 RUN poetry config virtualenvs.create false \
- && poetry install --no-interaction --no-ansi --no-root
+    && poetry install --without dev --no-interaction --no-ansi --no-root
 
 
 FROM python:3.10-alpine

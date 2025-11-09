@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     redis_port: int
     tg_bot_token: str
     tg_chat_id: str
+    debug: bool
     class Config:
         env_file = ".env"
 
@@ -47,12 +48,12 @@ INSTALLED_APPS = [
     'taggit',
     'rosetta',
     'parler',
-    'debug_toolbar',
     'main'
 ]
+if env_settings.debug:
+    INSTALLED_APPS.append('debug_toolbar')
 
 MIDDLEWARE = [
-    'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
@@ -62,6 +63,8 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+if env_settings.debug:
+    MIDDLEWARE.insert(0, 'debug_toolbar.middleware.DebugToolbarMiddleware')
 
 ROOT_URLCONF = 'aioggregator.urls'
 
@@ -167,6 +170,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 REDIS_PORT = env_settings.redis_port
 REDIS_HOST = env_settings.redis_host
+ENV_DEBUG = env_settings.debug
 
 TG_BOT_TOKEN = env_settings.tg_bot_token
 TG_CHAT_ID = env_settings.tg_chat_id
@@ -176,7 +180,7 @@ INTERNAL_IPS = [
     'localhost'
 ]
 
-if DEBUG:
+if env_settings.debug:
 	import mimetypes
 	
 	mimetypes.add_type('application/javascript', '.js', True)
