@@ -3,6 +3,10 @@
 ## About
 - My own website with Blog app, nothing more
 
+![Image](https://github.com/user-attachments/assets/d070cfc2-f16d-42a9-84bf-2bd995a22c93)
+
+![Image](https://github.com/user-attachments/assets/4648d3bf-25d6-4b15-b535-a27549547fc9)
+
 ## Used tech stack
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=Python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=Django&logoColor=white)
