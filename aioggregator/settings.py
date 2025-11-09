@@ -5,11 +5,13 @@ from django.utils.translation import gettext_lazy as _
 
 
 class Settings(BaseSettings):
-    db_name: str
-    pg_username: str
-    pg_password: str
-    redis_port: int
+    postgres_db: str
+    postgres_user: str
+    postgres_password: str
+    postgres_host: str
+    postgres_port: int
     redis_host: str
+    redis_port: int
     tg_bot_token: str
     tg_chat_id: str
     class Config:
@@ -19,7 +21,6 @@ env_settings = Settings()  # pyright: ignore[reportCallIssue]
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -31,7 +32,6 @@ SECRET_KEY = 'django-insecure-pzj5q^83o6fw)7k(2oh2g8w3)ad*__3nux3l3@tt&omc&@4v*s
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
 
 # Application definition
 
@@ -96,9 +96,11 @@ CACHES = {
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': env_settings.db_name,
-        'USER': env_settings.pg_username,
-        'PASSWORD': env_settings.pg_password,
+        'NAME': env_settings.postgres_db,
+        'USER': env_settings.postgres_user,
+        'PASSWORD': env_settings.postgres_password,
+        'HOST': env_settings.postgres_host,
+        'PORT': env_settings.postgres_port
     }
 }
 
