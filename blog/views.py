@@ -64,7 +64,7 @@ def post_detail(request, slug):
     r.zincrby('post_ranking', 1, post.id) # pyright: ignore[reportAttributeAccessIssue]
 
     if is_power_of_10(total_views): # pyright: ignore[reportArgumentType]
-        text = f"Пост {post.name} набрал {total_views} просмотров!" # pyright: ignore[reportAttributeAccessIssue]
+        text = f"Пост '{post.name}' набрал {total_views} просмотров!" # pyright: ignore[reportAttributeAccessIssue]
         send_telegram_message.delay(text) # pyright: ignore[reportCallIssue]
 
     return render(request,
