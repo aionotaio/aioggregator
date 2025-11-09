@@ -1,28 +1,30 @@
-FROM python:3.11-slim
+FROM python:3.10-slim AS builder
 
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/root/.local/bin:$PATH"
 
 WORKDIR /app
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-       build-essential \
-       gcc \
-       libpq-dev \
-       curl \
-       wget \
-       gettext \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN python -m pip install --upgrade pip
-RUN pip install "poetry>=1.2"
+RUN pip install --no-cache-dir --upgrade pip poetry
 
 COPY pyproject.toml poetry.lock /app/
 
 RUN poetry config virtualenvs.create false \
- && poetry install --no-interaction --no-ansi
+    && poetry install --no-interaction --no-ansi --no-root
+
+
+FROM python:3.10-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev gettext \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /usr/local /usr/local
 
 COPY . /app
-
-ENV PATH="/root/.local/bin:$PATH"
